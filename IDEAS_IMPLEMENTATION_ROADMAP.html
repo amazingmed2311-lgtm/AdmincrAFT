@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>AdminCraft — 95 Ideas Implementation Roadmap</title>
+<style>
+  body { font-family: Segoe UI, system-ui, sans-serif; margin: 24px; color: #111; line-height: 1.35; }
+  h1 { font-size: 1.35rem; margin-bottom: 0.25rem; }
+  .sub { color: #444; font-size: 0.88rem; margin-bottom: 1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.68rem; }
+  th, td { border: 1px solid #333; padding: 5px 6px; vertical-align: top; }
+  th { background: #1a1a2e; color: #fff; text-align: left; }
+  tr:nth-child(even) { background: #f7f7fb; }
+  .num { width: 2em; text-align: center; font-weight: 600; }
+  .idea { min-width: 26%; }
+  .cat { width: 12%; }
+  .phase { width: 5%; }
+  .prio { width: 5%; }
+  .deps { width: 12%; }
+  .impl { width: 28%; }
+  @media print {
+    body { margin: 10mm; }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<h1>AdminCraft — 95 ideas implementation roadmap</h1>
+<p class="sub">Generated from your feature list. Columns <strong>Priority</strong> and <strong>Dependencies</strong> are left blank for you to fill.
+Print to PDF: open in Chrome/Edge → Print → Save as PDF.</p>
+<table>
+<thead>
+<tr>
+<th class="num">#</th>
+<th class="idea">Idea</th>
+<th class="cat">Category</th>
+<th class="phase">Phase</th>
+<th class="prio">Priority</th>
+<th class="deps">Dependencies</th>
+<th class="impl">Implementation notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">1</td>
+<td class="idea">Animated 3D title screen: live world render behind menu</td>
+<td class="cat">Rendering / UI</td>
+<td class="phase">0-1</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">LWJGL scene or offscreen voxel render; pause game sim for backdrop</td>
+</tr>
+<tr>
+<td class="num">2</td>
+<td class="idea">Glowing blocky &quot;ADMINCRAFT&quot; logo (pulsating neon)</td>
+<td class="cat">Rendering / UI</td>
+<td class="phase">0-1</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Shader or textured quad + sine glow; align with menu theme</td>
+</tr>
+<tr>
+<td class="num">3</td>
+<td class="idea">Modern menu suite: Singleplayer, Multiplayer, Admin Panel, Hack Arena</td>
+<td class="cat">UI</td>
+<td class="phase">0-1</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">New screen flow before ClientFrame; route to server/client modes</td>
+</tr>
+<tr>
+<td class="num">4</td>
+<td class="idea">LAN auto-discovery: find local servers without typing IPs</td>
+<td class="cat">Multiplayer</td>
+<td class="phase">0-1</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">UDP broadcast/listen; optional mDNS; populate server browser</td>
+</tr>
+<tr>
+<td class="num">5</td>
+<td class="idea">Procedural noise textures: grain for Grass, Stone, Dirt</td>
+<td class="cat">Rendering / Art</td>
+<td class="phase">0-1</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">GPU textures or CPU noise maps; atlas UVs per block type</td>
+</tr>
+<tr>
+<td class="num">6</td>
+<td class="idea">Fake ambient occlusion: darken block contact corners</td>
+<td class="cat">Rendering</td>
+<td class="phase">0-1</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Vertex AO or post-pass; neighbor-aware vertex colors</td>
+</tr>
+<tr>
+<td class="num">7</td>
+<td class="idea">Water translucency + ripple animation</td>
+<td class="cat">Rendering / World</td>
+<td class="phase">0-1</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Transparent layer; time-based UV or mesh offset; depth sort</td>
+</tr>
+<tr>
+<td class="num">8</td>
+<td class="idea">Cel-shading: black outlines on blocks (premium blocky look)</td>
+<td class="cat">Rendering</td>
+<td class="phase">0-1</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Inverted hull or edge detection pass in shader</td>
+</tr>
+<tr>
+<td class="num">9</td>
+<td class="idea">Day/night cycle: sky gradients (sunset orange → deep blue night)</td>
+<td class="cat">World / Rendering</td>
+<td class="phase">2-4</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Time-of-day uniform; skybox or gradient dome</td>
+</tr>
+<tr>
+<td class="num">10</td>
+<td class="idea">Drifting 3D clouds with moving shadows</td>
+<td class="cat">World / Rendering</td>
+<td class="phase">2-4</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Billboards or impostors; shadow map from cloud layer</td>
+</tr>
+<tr>
+<td class="num">11</td>
+<td class="idea">Weather: rain particles + fog (reduced visibility)</td>
+<td class="cat">World / VFX</td>
+<td class="phase">2-4</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Particle systems; distance fog uniform</td>
+</tr>
+<tr>
+<td class="num">12</td>
+<td class="idea">Thunderstorms: screen flashes + lightning strikes</td>
+<td class="cat">World / VFX</td>
+<td class="phase">2-4</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Timed events; flash post-process; bolt mesh or beam</td>
+</tr>
+<tr>
+<td class="num">13</td>
+<td class="idea">Neon City biome: skyscraper ruins + neon flora</td>
+<td class="cat">World / Content</td>
+<td class="phase">2-4</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">New block palette + biome noise rules; emissive materials</td>
+</tr>
+<tr>
+<td class="num">14</td>
+<td class="idea">Corrupted Zone biome: glitching blocks + purple haze</td>
+<td class="cat">World / Content</td>
+<td class="phase">2-4</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Shader jitter / alternate textures; fog color</td>
+</tr>
+<tr>
+<td class="num">15</td>
+<td class="idea">Cloud Islands: floating islands; reach with special items</td>
+<td class="cat">World / Gameplay</td>
+<td class="phase">2-4</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Heightmap islands; item-gated access or portals</td>
+</tr>
+<tr>
+<td class="num">16</td>
+<td class="idea">Deep Mines: dark cave structures + rare ore</td>
+<td class="cat">World / Generation</td>
+<td class="phase">2-4</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Cave carve pass; light level; ore distribution</td>
+</tr>
+<tr>
+<td class="num">17</td>
+<td class="idea">Limb-swing animation when walking</td>
+<td class="cat">Avatar / Animation</td>
+<td class="phase">2-4</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Skinning or procedural limb swing on move input</td>
+</tr>
+<tr>
+<td class="num">18</td>
+<td class="idea">God Gear aura: particle trails for legendary armor</td>
+<td class="cat">VFX / Items</td>
+<td class="phase">2-4</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Attach particle emitters to equipped state</td>
+</tr>
+<tr>
+<td class="num">19</td>
+<td class="idea">Role-based nametags: Admin red, Owner green, Rogue blue</td>
+<td class="cat">UI / Multiplayer</td>
+<td class="phase">2-4</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Nametag color from server role field</td>
+</tr>
+<tr>
+<td class="num">20</td>
+<td class="idea">Admin Tower: massive central spire each world</td>
+<td class="cat">World / Structures</td>
+<td class="phase">2-4</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Structure gen at spawn; landmark for navigation</td>
+</tr>
+<tr>
+<td class="num">21</td>
+<td class="idea">Hack skill trees: Offensive / Defensive / Stealth branches</td>
+<td class="cat">Gameplay / Progression</td>
+<td class="phase">5-7</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Server-side points; persist tree; gate duel actions</td>
+</tr>
+<tr>
+<td class="num">22</td>
+<td class="idea">Territory control: claim chunks; defend from others</td>
+<td class="cat">Gameplay / Multiplayer</td>
+<td class="phase">5-7</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Chunk claim map; permissions; raid rules</td>
+</tr>
+<tr>
+<td class="num">23</td>
+<td class="idea">Crafting tiers: Shards → Iron → God → Void → Quantum</td>
+<td class="cat">Items / Economy</td>
+<td class="phase">5-7</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Recipe tables; tier gates; server validation</td>
+</tr>
+<tr>
+<td class="num">24</td>
+<td class="idea">Loot crate drops: admin crates from sky with top-tier gear</td>
+<td class="cat">Events / Items</td>
+<td class="phase">5-7</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Timed spawn; physics drop; loot table</td>
+</tr>
+<tr>
+<td class="num">25</td>
+<td class="idea">Bounty system: CryptoCoin prizes on players' heads</td>
+<td class="cat">Economy / PvP</td>
+<td class="phase">5-7</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Bounty ledger; payout on kill/defeat event</td>
+</tr>
+<tr>
+<td class="num">26</td>
+<td class="idea">/smite: lightning bolt visual on target player</td>
+<td class="cat">Admin / VFX</td>
+<td class="phase">5-7</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Command → RPC; VFX + optional damage</td>
+</tr>
+<tr>
+<td class="num">27</td>
+<td class="idea">/freeze: lock movement for inspection</td>
+<td class="cat">Admin</td>
+<td class="phase">5-7</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Movement flag; UI indicator for target</td>
+</tr>
+<tr>
+<td class="num">28</td>
+<td class="idea">/spectator: invisible fly-through terrain</td>
+<td class="cat">Admin / Camera</td>
+<td class="phase">5-7</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">No-clip mode; hide model; camera only</td>
+</tr>
+<tr>
+<td class="num">29</td>
+<td class="idea">Matrix-text cascade when player is being hacked</td>
+<td class="cat">UI / VFX</td>
+<td class="phase">5-7</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Overlay text particles during duel breach state</td>
+</tr>
+<tr>
+<td class="num">30</td>
+<td class="idea">Block-breaking fragments: shatter particles when mining</td>
+<td class="cat">VFX / World</td>
+<td class="phase">5-7</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Burst particles + sound; client prediction</td>
+</tr>
+<tr>
+<td class="num">31</td>
+<td class="idea">XP leveling from mining, duels, biome exploration</td>
+<td class="cat">Progression</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">XP sources table; level curve; unlock hooks</td>
+</tr>
+<tr>
+<td class="num">32</td>
+<td class="idea">Leaderboard panel: top hackers real-time</td>
+<td class="cat">UI / Multiplayer</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Server aggregates; periodic push; UI table</td>
+</tr>
+<tr>
+<td class="num">33</td>
+<td class="idea">CryptoCoin: full in-game buy/sell economy</td>
+<td class="cat">Economy</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Balances; shops; transactions; anti-dupe</td>
+</tr>
+<tr>
+<td class="num">34</td>
+<td class="idea">Secure player-to-player trading window</td>
+<td class="cat">UI / Multiplayer</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Two-party confirm; item swap atomic on server</td>
+</tr>
+<tr>
+<td class="num">35</td>
+<td class="idea">Quest generator: dynamic tasks (e.g. find Corrupted Zone, win 3 duels)</td>
+<td class="cat">Gameplay</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Template quests + RNG; progress tracking</td>
+</tr>
+<tr>
+<td class="num">36</td>
+<td class="idea">Daily challenges: login rewards + task completion</td>
+<td class="cat">Progression</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Daily seed; streak; reward table</td>
+</tr>
+<tr>
+<td class="num">37</td>
+<td class="idea">Drone pets: robotic scouts following player</td>
+<td class="cat">Pets / AI</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Follower entity; simple steering</td>
+</tr>
+<tr>
+<td class="num">38</td>
+<td class="idea">Cyber Wolf pets: combat helpers in battles</td>
+<td class="cat">Pets / Combat</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Combat buffs; attack triggers in duel</td>
+</tr>
+<tr>
+<td class="num">39</td>
+<td class="idea">Pixel Cat pets: locate hidden loot crates</td>
+<td class="cat">Pets / Utility</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Proximity ping; cooldown</td>
+</tr>
+<tr>
+<td class="num">40</td>
+<td class="idea">Pet leveling: pets grow stronger with effects</td>
+<td class="cat">Pets / Progression</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Pet XP; stat scaling</td>
+</tr>
+<tr>
+<td class="num">41</td>
+<td class="idea">Emote system: Wave, Dance, Taunt, Celebrate</td>
+<td class="cat">Social / Animation</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Emote IDs; broadcast; short anim states</td>
+</tr>
+<tr>
+<td class="num">42</td>
+<td class="idea">Achievement system: global unlocks (e.g. First Breach)</td>
+<td class="cat">Progression</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Achievement defs; server events; UI toasts</td>
+</tr>
+<tr>
+<td class="num">43</td>
+<td class="idea">Blueprints: save structure and paste elsewhere</td>
+<td class="cat">Building / Tools</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Volume capture; serialization; placement ghost</td>
+</tr>
+<tr>
+<td class="num">44</td>
+<td class="idea">Hover boards: fast ground travel over terrain</td>
+<td class="cat">Vehicles</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Movement mode; hover height; stamina/fuel optional</td>
+</tr>
+<tr>
+<td class="num">45</td>
+<td class="idea">Gliders: soar from high places across biomes</td>
+<td class="cat">Vehicles</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Fall speed mod; steer; deploy item</td>
+</tr>
+<tr>
+<td class="num">46</td>
+<td class="idea">Drill mechs: rapid mining vehicles</td>
+<td class="cat">Vehicles / Mining</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Enter vehicle state; AOE break; fuel balance</td>
+</tr>
+<tr>
+<td class="num">47</td>
+<td class="idea">Spleef mini-game: block-breaking survival arena</td>
+<td class="cat">Mini-games</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Arena instance; lose-on-fall; match flow</td>
+</tr>
+<tr>
+<td class="num">48</td>
+<td class="idea">Hack Race: obstacle course with terrain-altering powers</td>
+<td class="cat">Mini-games</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Checkpoints; power pickups; timer</td>
+</tr>
+<tr>
+<td class="num">49</td>
+<td class="idea">Private messaging: secure /msg between operatives</td>
+<td class="cat">Social / Multiplayer</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">DM channel; server routing; optional encryption lore in UI</td>
+</tr>
+<tr>
+<td class="num">50</td>
+<td class="idea">Party system: shared benefits for group play</td>
+<td class="cat">Social / Multiplayer</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Party CRUD; invite; party-scoped buffs</td>
+</tr>
+<tr>
+<td class="num">51</td>
+<td class="idea">In-game code editor: text panel for custom scripts</td>
+<td class="cat">Scripting / UI</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Swing/JavaFX or in-world UI; save slots; validate</td>
+</tr>
+<tr>
+<td class="num">52</td>
+<td class="idea">Script language: SCAN, BYPASS, INJECT style commands</td>
+<td class="cat">Scripting</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">DSL parser; opcode VM; sandbox</td>
+</tr>
+<tr>
+<td class="num">53</td>
+<td class="idea">Conditional logic: IF target_hp &lt; 20 THEN STEAL</td>
+<td class="cat">Scripting</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">AST evaluator; duel context bindings</td>
+</tr>
+<tr>
+<td class="num">54</td>
+<td class="idea">Auto-play engine: scripts run moves in duels</td>
+<td class="cat">Scripting / Combat</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Turn tick hooks; script scheduler</td>
+</tr>
+<tr>
+<td class="num">55</td>
+<td class="idea">Script marketplace: sell scripts for CryptoCoin</td>
+<td class="cat">Economy / Scripting</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Listings; purchase; copy protection optional</td>
+</tr>
+<tr>
+<td class="num">56</td>
+<td class="idea">Anti-infinite-loop guards for script execution</td>
+<td class="cat">Scripting / Safety</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Instruction budget; timeout; stack depth</td>
+</tr>
+<tr>
+<td class="num">57</td>
+<td class="idea">Script power ratings: Bronze → Diamond tiers</td>
+<td class="cat">Scripting / Meta</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Static analysis or win-rate score; display badge</td>
+</tr>
+<tr>
+<td class="num">58</td>
+<td class="idea">Dynamic quest chains: NPC Glitch assigns Neon Tower breach tasks</td>
+<td class="cat">Quest / NPC</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">NPC entity; dialog; chain state machine</td>
+</tr>
+<tr>
+<td class="num">59</td>
+<td class="idea">Cyber-Glider: deployable wing for safe descent from Cloud Islands</td>
+<td class="cat">Vehicles</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Separate item from base glider; slower fall buff</td>
+</tr>
+<tr>
+<td class="num">60</td>
+<td class="idea">Drill Suit mech: break 4 blocks at once while piloting</td>
+<td class="cat">Vehicles / Mining</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Upgrade drill mech AOE; animation</td>
+</tr>
+<tr>
+<td class="num">61</td>
+<td class="idea">Global achievements: world-wide announce first God Gear craft</td>
+<td class="cat">Social / Progression</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">First-to event; broadcast; trophy</td>
+</tr>
+<tr>
+<td class="num">62</td>
+<td class="idea">Title unlocks: e.g. Ghost in the Machine, Root Admin</td>
+<td class="cat">Social / UI</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Earn conditions; show under name</td>
+</tr>
+<tr>
+<td class="num">63</td>
+<td class="idea">Blueprint scanner: save layout and share with party</td>
+<td class="cat">Building / Social</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Party-shared blueprint library</td>
+</tr>
+<tr>
+<td class="num">64</td>
+<td class="idea">Instant Bridge Script: vehicle laser places temporary path blocks</td>
+<td class="cat">Vehicles / Scripting</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Timed block placement; decay timer</td>
+</tr>
+<tr>
+<td class="num">65</td>
+<td class="idea">Spleef 2.0: Lag Grenades delete blocks in arena</td>
+<td class="cat">Mini-games</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Grenade item; radius break; spleef ruleset variant</td>
+</tr>
+<tr>
+<td class="num">66</td>
+<td class="idea">The Pit: FFA hacking arena, no rules, instant respawn</td>
+<td class="cat">Mini-games / PvP</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Deathmatch instance; fast respawn points</td>
+</tr>
+<tr>
+<td class="num">67</td>
+<td class="idea">Parkour Breach: climb vertical tower of glitched blocks</td>
+<td class="cat">Mini-games / World</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Hand-built or proc tower; timer leaderboard</td>
+</tr>
+<tr>
+<td class="num">68</td>
+<td class="idea">Party shared XP: faster leveling in group of 4</td>
+<td class="cat">Social / Progression</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">XP multiplier when party near objective</td>
+</tr>
+<tr>
+<td class="num">69</td>
+<td class="idea">Script sharing: gift a custom script to a friend</td>
+<td class="cat">Scripting / Social</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Export/import; trust warning; server whitelist</td>
+</tr>
+<tr>
+<td class="num">70</td>
+<td class="idea">Lobby mini-games: Snake on Admin Tower console while waiting</td>
+<td class="cat">UI / Mini-games</td>
+<td class="phase">11-12</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Embedded mini UI; queue lobby state</td>
+</tr>
+<tr>
+<td class="num">71</td>
+<td class="idea">Daily rotating hacking challenges: double XP for specific moves</td>
+<td class="cat">Progression</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Rotate modifier table; UI banner</td>
+</tr>
+<tr>
+<td class="num">72</td>
+<td class="idea">Drone companion: maps nearby ores (scanner pet)</td>
+<td class="cat">Pets / Utility</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Ore highlight pulse; chunk scan cooldown</td>
+</tr>
+<tr>
+<td class="num">73</td>
+<td class="idea">Cyber-Hound: combat pet slows opponent in duels</td>
+<td class="cat">Pets / Combat</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Debuff on enemy when pet active</td>
+</tr>
+<tr>
+<td class="num">74</td>
+<td class="idea">Pet customization: Neon Shards change pet trail color</td>
+<td class="cat">Pets / Cosmetics</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Cosmetic item sink; particle color param</td>
+</tr>
+<tr>
+<td class="num">75</td>
+<td class="idea">Taunt emotes: wave 0101 flag after duel win</td>
+<td class="cat">Social / VFX</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Emote asset; trigger on victory</td>
+</tr>
+<tr>
+<td class="num">76</td>
+<td class="idea">Matrix celebration: green code falls on Level 50</td>
+<td class="cat">VFX / Progression</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">One-shot global VFX to self + optional broadcast</td>
+</tr>
+<tr>
+<td class="num">77</td>
+<td class="idea">Holographic emotes: project 3D rank hologram</td>
+<td class="cat">Social / Rendering</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Billboard or mesh emote; rank texture</td>
+</tr>
+<tr>
+<td class="num">78</td>
+<td class="idea">IDE UI panel: full coding window inside game</td>
+<td class="cat">Scripting / UI</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Tabs, file tree, syntax highlight; bridge to VM</td>
+</tr>
+<tr>
+<td class="num">79</td>
+<td class="idea">AdminScript: custom logic language designed for the game</td>
+<td class="cat">Scripting</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Spec doc; lexer/parser; tutorial missions</td>
+</tr>
+<tr>
+<td class="num">80</td>
+<td class="idea">Auto-duel logic: code auto-blocks incoming hacks</td>
+<td class="cat">Scripting / Combat</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Reactive triggers; counter opcode</td>
+</tr>
+<tr>
+<td class="num">81</td>
+<td class="idea">Scanner scripts: find players with low integrity</td>
+<td class="cat">Scripting / Intel</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Expose integrity stat to script API</td>
+</tr>
+<tr>
+<td class="num">82</td>
+<td class="idea">Resource manager script: auto-craft when mats available</td>
+<td class="cat">Scripting / Items</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Hook inventory change; recipe matcher</td>
+</tr>
+<tr>
+<td class="num">83</td>
+<td class="idea">Compiler achievements: rewards for optimized bug-free code</td>
+<td class="cat">Scripting / Progression</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Lint pass; static checks; badges</td>
+</tr>
+<tr>
+<td class="num">84</td>
+<td class="idea">Bot controller: scripts command small drone army</td>
+<td class="cat">Scripting / Pets</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Multi-entity API; cap count per player</td>
+</tr>
+<tr>
+<td class="num">85</td>
+<td class="idea">Dynamic soundscape: Lo-Fi synth shifts by biome</td>
+<td class="cat">Audio</td>
+<td class="phase">2-4</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Layered stems; crossfade on biome change</td>
+</tr>
+<tr>
+<td class="num">86</td>
+<td class="idea">Physics-based water: flows into dug holes</td>
+<td class="cat">World / Simulation</td>
+<td class="phase">2-4</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Cellular or heightfield flow; major perf cost</td>
+</tr>
+<tr>
+<td class="num">87</td>
+<td class="idea">Ray-traced shadows (LWJGL): sun/moon dynamic lighting</td>
+<td class="cat">Rendering</td>
+<td class="phase">0-1</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">RT optional path or RTX; fallback to shadow maps</td>
+</tr>
+<tr>
+<td class="num">88</td>
+<td class="idea">3D character editor: blocky avatar + glowing neon trims</td>
+<td class="cat">Avatar / UI</td>
+<td class="phase">2-4</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Part picker; save skin; sync to server</td>
+</tr>
+<tr>
+<td class="num">89</td>
+<td class="idea">Global leaderboards: #1 ranked operative worldwide</td>
+<td class="cat">Multiplayer / UI</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Central or periodic merge; cheat mitigation</td>
+</tr>
+<tr>
+<td class="num">90</td>
+<td class="idea">Admin events: random World Breaches vs giant bot</td>
+<td class="cat">Events / PvE</td>
+<td class="phase">5-7</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Spawn boss; wave UI; rewards</td>
+</tr>
+<tr>
+<td class="num">91</td>
+<td class="idea">Inventory sorting: one-click hotbar organize</td>
+<td class="cat">UI / Items</td>
+<td class="phase">8-10</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Sort rules; rarity/type tabs</td>
+</tr>
+<tr>
+<td class="num">92</td>
+<td class="idea">Industrial documentation: in-game wiki for hack commands</td>
+<td class="cat">UI / Onboarding</td>
+<td class="phase">13</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Searchable help; examples; link from editor</td>
+</tr>
+<tr>
+<td class="num">93</td>
+<td class="idea">Graphics migration: LWJGL 3 + OpenGL (foundation for shaders, RT)</td>
+<td class="cat">Engine</td>
+<td class="phase">0-1</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Gradle deps; GLFW window; replace Java2D voxel view</td>
+</tr>
+<tr>
+<td class="num">94</td>
+<td class="idea">3D mesh pipeline: glTF or OpenGEX import for props, mechs, tower detail</td>
+<td class="cat">Engine / Art</td>
+<td class="phase">0-1</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Loader lib or custom; materials; batch with voxel pass</td>
+</tr>
+<tr>
+<td class="num">95</td>
+<td class="idea">Polish pass: AO tweaks, SFX coverage, particle LOD, secret admin cmds</td>
+<td class="cat">Polish</td>
+<td class="phase">ongoing</td>
+<td class="prio"></td>
+<td class="deps"></td>
+<td class="impl">Audio asset list; particle budgets; hidden easter commands</td>
+</tr>
+</tbody>
+</table>
+<p class="sub" style="margin-top:1rem">Total: 95 items.</p>
+</body>
+</html>
