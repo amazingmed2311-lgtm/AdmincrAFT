@@ -80,6 +80,7 @@
   let lastFrame = performance.now();
   let toastTimer;
   let audioContext;
+  let touchLook;
 
   function hash(x, z) {
     const value = Math.sin(x * 127.1 + z * 311.7) * 43758.5453;
@@ -150,6 +151,76 @@
         surfaces[x + dx][z + dz] = "leaves";
       });
     });
+  }
+
+  function saveWorld() {
+    try {
+      localStorage.setItem("admincraft-save-v1", JSON.stringify({
+        heights,
+        surfaces,
+        settings,
+        time: state.time,
+        weather: state.weather,
+        fly: state.fly,
+        god: state.god,
+        player: {
+          x: state.player.x,
+          z: state.player.z,
+          yaw: state.player.yaw,
+          pitch: state.player.pitch
+        }
+      }));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function loadWorld() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("admincraft-save-v1"));
+      const validGrid = (grid) => Array.isArray(grid)
+        && grid.length === worldSize
+        && grid.every((row) => Array.isArray(row) && row.length === worldSize);
+      if (!saved || !validGrid(saved.heights) || !validGrid(saved.surfaces)) return;
+      for (let x = 0; x < worldSize; x += 1) {
+        for (let z = 0; z < worldSize; z += 1) {
+          heights[x][z] = clamp(Number(saved.heights[x][z]) || 1, 1, 11);
+          surfaces[x][z] = palette[saved.surfaces[x][z]] ? saved.surfaces[x][z] : "grass";
+        }
+      }
+      settings.renderDistance = clamp(Number(saved.settings?.renderDistance) || settings.renderDistance, 7, 18);
+      settings.fov = clamp(Number(saved.settings?.fov) || settings.fov, 60, 100);
+      settings.sensitivity = clamp(Number(saved.settings?.sensitivity) || settings.sensitivity, 10, 100);
+      settings.clouds = saved.settings?.clouds !== false;
+      const savedTime = Number(saved.time);
+      if (Number.isFinite(savedTime)) state.time = clamp(savedTime, 0, 100);
+      state.weather = saved.weather === "rain" ? "rain" : "clear";
+      state.fly = saved.fly === true;
+      state.god = saved.god === true;
+      state.player.x = clamp(Number(saved.player?.x) || state.player.x, 1.1, worldSize - 1.1);
+      state.player.z = clamp(Number(saved.player?.z) || state.player.z, 1.1, worldSize - 1.1);
+      const savedYaw = Number(saved.player?.yaw);
+      const savedPitch = Number(saved.player?.pitch);
+      if (Number.isFinite(savedYaw)) state.player.yaw = savedYaw;
+      if (Number.isFinite(savedPitch)) state.player.pitch = clamp(savedPitch, -.48, .62);
+    } catch {
+      return;
+    }
+  }
+
+  function syncSettingsUi() {
+    $("#renderDistance").value = settings.renderDistance;
+    $("#renderValue").textContent = `${settings.renderDistance} chunks`;
+    $("#fovSlider").value = settings.fov;
+    $("#fovValue").textContent = `${settings.fov}°`;
+    $("#sensitivitySlider").value = settings.sensitivity;
+    $("#sensitivityValue").textContent = `${settings.sensitivity}%`;
+    $("#cloudToggle").checked = settings.clouds;
+    $("#timeSlider").value = state.time;
+    $("#weatherLabel").textContent = state.weather.toUpperCase();
+    $('[data-command="fly"]').classList.toggle("active", state.fly);
+    $('[data-command="god"]').classList.toggle("active", state.god);
   }
 
   function resizeCanvas() {
@@ -388,7 +459,7 @@
 
     if (state.fly) {
       if (state.keys.has("Space")) player.jump = clamp(player.jump + delta * 4, 0, 7);
-      if (state.keys.has("ShiftLeft")) player.jump = clamp(player.jump - delta * 4, 0, 7);
+      if (state.keys.has("ShiftLeft") || state.keys.has("ShiftRight")) player.jump = clamp(player.jump - delta * 4, 0, 7);
       player.velocityY = 0;
     } else {
       player.velocityY -= 15 * delta;
@@ -489,6 +560,7 @@
   }
 
   function returnToTitle() {
+    const saved = saveWorld();
     document.exitPointerLock?.();
     state.mode = "menu";
     state.paused = false;
@@ -498,7 +570,7 @@
     $("#pausePanel").hidden = true;
     document.body.classList.remove("in-game", "paused");
     closePanels(false);
-    showToast("World saved locally");
+    showToast(saved ? "World saved locally" : "Returned to title without saving");
   }
 
   function pauseGame() {
@@ -515,18 +587,52 @@
     canvas.requestPointerLock?.();
   }
 
-  function targetCell(distance = 2.2) {
-    return {
-      x: Math.floor(state.player.x + Math.sin(state.player.yaw) * distance),
-      z: Math.floor(state.player.z + Math.cos(state.player.yaw) * distance)
+  function raycastTarget(maxDistance = 6) {
+    const player = state.player;
+    const horizontal = Math.cos(player.pitch);
+    const direction = {
+      x: Math.sin(player.yaw) * horizontal,
+      y: -Math.sin(player.pitch),
+      z: Math.cos(player.yaw) * horizontal
     };
+    const origin = {
+      x: player.x,
+      y: heightAt(player.x, player.z) + 1.7 + player.jump,
+      z: player.z
+    };
+    let previous;
+    for (let distance = .2; distance <= maxDistance; distance += .075) {
+      const sample = {
+        x: origin.x + direction.x * distance,
+        y: origin.y + direction.y * distance,
+        z: origin.z + direction.z * distance
+      };
+      const cell = {
+        x: Math.floor(sample.x),
+        y: Math.floor(sample.y),
+        z: Math.floor(sample.z)
+      };
+      if (!inBounds(cell.x, cell.z)) break;
+      if (cell.y >= 0 && cell.y < heights[cell.x][cell.z]) {
+        return {
+          hit: { x: cell.x, z: cell.z },
+          place: previous ? { x: previous.x, z: previous.z } : null
+        };
+      }
+      previous = cell;
+    }
+    return null;
   }
 
   function editBlock(action) {
     if (state.mode !== "game" || state.paused) return;
-    const target = targetCell();
-    if (!inBounds(target.x, target.z)) return;
+    const ray = raycastTarget();
+    if (!ray) {
+      addFeed("No block in reach");
+      return;
+    }
     if (action === "break") {
+      const target = ray.hit;
       if (heights[target.x][target.z] <= 1) {
         addFeed("Bedrock cannot be broken");
         return;
@@ -538,6 +644,14 @@
       addFeed(`Broke block at ${target.x}, ${target.z}`);
       playClick(110);
     } else {
+      const target = ray.place;
+      if (!target || !inBounds(target.x, target.z)) return;
+      const playerCellX = Math.floor(state.player.x);
+      const playerCellZ = Math.floor(state.player.z);
+      if (target.x === playerCellX && target.z === playerCellZ) {
+        addFeed("Cannot place a block inside the player");
+        return;
+      }
       if (heights[target.x][target.z] >= 11) {
         addFeed("Build limit reached");
         return;
@@ -575,6 +689,7 @@
     if (command === "time") {
       state.time = 68;
       $("#timeSlider").value = state.time;
+      updateClock();
       showToast("Time set to golden hour");
     }
     if ($("#commandFeedback").checked && state.mode === "game") addFeed(`Admin command: ${command}`);
@@ -739,6 +854,18 @@
   });
 
   window.addEventListener("keydown", (event) => {
+    if (event.code === "Escape") {
+      event.preventDefault();
+      if (document.body.classList.contains("panel-open")) {
+        closePanels();
+      } else if (state.mode === "game" && state.paused) {
+        resumeGame();
+      } else if (state.mode === "game") {
+        document.exitPointerLock?.();
+        pauseGame();
+      }
+      return;
+    }
     if (event.code.startsWith("Digit")) {
       const index = Number(event.code.slice(5)) - 1;
       if (index >= 0 && index < blockTypes.length) selectSlot(index);
@@ -762,6 +889,7 @@
 
   canvas.addEventListener("mousedown", (event) => {
     if (state.mode !== "game") return;
+    if (event.sourceCapabilities?.firesTouchEvents) return;
     if (document.pointerLockElement !== canvas) {
       canvas.requestPointerLock?.();
       return;
@@ -770,6 +898,28 @@
   });
 
   canvas.addEventListener("contextmenu", (event) => event.preventDefault());
+
+  canvas.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" || state.mode !== "game" || state.paused) return;
+    touchLook = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    canvas.setPointerCapture?.(event.pointerId);
+  });
+
+  canvas.addEventListener("pointermove", (event) => {
+    if (!touchLook || event.pointerId !== touchLook.id) return;
+    const factor = settings.sensitivity / 7000;
+    state.player.yaw += (event.clientX - touchLook.x) * factor;
+    state.player.pitch = clamp(state.player.pitch + (event.clientY - touchLook.y) * factor, -.48, .62);
+    touchLook.x = event.clientX;
+    touchLook.y = event.clientY;
+  });
+
+  function endTouchLook(event) {
+    if (touchLook?.id === event.pointerId) touchLook = null;
+  }
+
+  canvas.addEventListener("pointerup", endTouchLook);
+  canvas.addEventListener("pointercancel", endTouchLook);
 
   document.addEventListener("pointerlockchange", () => {
     if (state.mode !== "game") return;
@@ -800,8 +950,11 @@
   });
 
   window.addEventListener("resize", resizeCanvas);
+  window.addEventListener("beforeunload", saveWorld);
 
   generateWorld();
+  loadWorld();
+  syncSettingsUi();
   resizeCanvas();
   updateClock();
   requestAnimationFrame(render);

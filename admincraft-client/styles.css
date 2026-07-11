@@ -9,8 +9,8 @@
   --gold: #f5c86b;
   --purple: #b486ff;
   --danger: #ff766f;
-  --pixel: "Press Start 2P", ui-monospace, monospace;
-  --sans: "Inter", system-ui, sans-serif;
+  --pixel: "Courier New", ui-monospace, monospace;
+  --sans: Inter, system-ui, sans-serif;
 }
 
 * {
@@ -51,6 +51,7 @@ button {
   width: 100%;
   height: 100%;
   image-rendering: pixelated;
+  touch-action: none;
 }
 
 .world-shade {
@@ -122,9 +123,16 @@ body.in-game .world-shade {
   justify-content: space-between;
   gap: 7vw;
   width: min(1380px, calc(100% - 9vw));
+  max-height: 100vh;
   min-height: 100vh;
   margin: auto;
   padding: 85px 0 55px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.menu-screen::-webkit-scrollbar {
+  display: none;
 }
 
 .hero-panel {
