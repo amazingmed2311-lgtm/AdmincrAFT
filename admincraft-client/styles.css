@@ -10,7 +10,7 @@
   --purple: #b486ff;
   --danger: #ff766f;
   --pixel: "Courier New", ui-monospace, monospace;
-  --sans: Inter, system-ui, sans-serif;
+  --sans: "Inter", system-ui, sans-serif;
 }
 
 * {
