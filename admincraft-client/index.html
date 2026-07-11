@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d1713">
+  <meta name="description" content="AdminCraft, a playable Minecraft-inspired browser client prototype.">
+  <title>AdminCraft Client</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="AdminCraft voxel world"></canvas>
+  <div class="world-shade" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="network-status"><span class="status-dot"></span> NETWORK ONLINE</div>
+    <div class="topbar-meta">BUILD 0.5.6 <span>•</span> JAVA-FREE WEB CLIENT</div>
+  </header>
+
+  <main id="menuScreen" class="menu-screen">
+    <section class="hero-panel">
+      <div class="eyebrow">THE OWNER HAS ENTERED THE WORLD</div>
+      <h1 class="logo" aria-label="AdminCraft">
+        <span>ADMIN</span><strong>CRAFT</strong>
+      </h1>
+      <p class="edition">SOVEREIGN CLIENT <b>0.5.6</b></p>
+      <p class="tagline">Build the world. Rule the server. Defend your crown.</p>
+
+      <nav class="main-actions" aria-label="Main menu">
+        <button class="menu-button primary" data-action="singleplayer">
+          <span class="button-icon grass-icon" aria-hidden="true"></span>
+          <span><b>Singleplayer</b><small>Enter the Sovereign Valley</small></span>
+          <kbd>01</kbd>
+        </button>
+        <button class="menu-button" data-action="multiplayer">
+          <span class="button-icon server-icon" aria-hidden="true"></span>
+          <span><b>Multiplayer</b><small>Browse LAN and featured realms</small></span>
+          <kbd>02</kbd>
+        </button>
+        <button class="menu-button" data-action="admin">
+          <span class="button-icon crown-icon" aria-hidden="true">♛</span>
+          <span><b>Admin Console</b><small>World controls and owner powers</small></span>
+          <kbd>03</kbd>
+        </button>
+        <button class="menu-button" data-action="arena">
+          <span class="button-icon arena-icon" aria-hidden="true">⌁</span>
+          <span><b>Hack Arena</b><small>Run safe in-world breach simulations</small></span>
+          <kbd>04</kbd>
+        </button>
+      </nav>
+
+      <div class="utility-actions">
+        <button data-action="settings">Settings</button>
+        <button data-action="credits">Credits</button>
+        <button data-action="quit">Quit client</button>
+      </div>
+    </section>
+
+    <aside class="world-card">
+      <div class="card-image">
+        <div class="live-badge"><i></i> LIVE WORLD</div>
+        <div class="card-coordinates">X 16&nbsp;&nbsp; Z 16</div>
+      </div>
+      <div class="card-copy">
+        <div>
+          <span class="card-kicker">LAST PLAYED</span>
+          <h2>Sovereign Valley</h2>
+        </div>
+        <span class="role-badge">OWNER</span>
+      </div>
+      <div class="world-details">
+        <span><i class="weather-icon">☀</i> Golden hour</span>
+        <span>Day 128</span>
+        <span>4 players</span>
+      </div>
+      <button class="resume-button" data-action="singleplayer">Resume world <span>→</span></button>
+      <div class="news">
+        <span class="card-kicker">CLIENT NEWS</span>
+        <p><b>0.5.6 is here.</b> New voxel renderer, owner console, world editing, dynamic weather and six block types.</p>
+      </div>
+    </aside>
+  </main>
+
+  <section id="multiplayerPanel" class="side-panel" hidden>
+    <div class="panel-heading">
+      <div><span class="card-kicker">NETWORK</span><h2>Multiplayer</h2></div>
+      <button class="icon-button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="server-toolbar">
+      <label><span>DIRECT CONNECT</span><input id="serverAddress" value="play.admincraft.local:25570"></label>
+      <button id="directConnect">Join</button>
+    </div>
+    <div class="server-list">
+      <button class="server active" data-server="Sovereign SMP">
+        <span class="server-art green">A</span>
+        <span><b>Sovereign SMP</b><small>Vanilla survival • Owner online</small></span>
+        <span class="server-ping"><i></i><i></i><i></i><i></i><small>18/64</small></span>
+      </button>
+      <button class="server" data-server="Hack Arena EU">
+        <span class="server-art purple">H</span>
+        <span><b>Hack Arena EU</b><small>Ranked duels • Season 4</small></span>
+        <span class="server-ping"><i></i><i></i><i></i><small>42/100</small></span>
+      </button>
+      <button class="server" data-server="Neon Frontier">
+        <span class="server-art blue">N</span>
+        <span><b>Neon Frontier</b><small>Creative plots • Community build</small></span>
+        <span class="server-ping"><i></i><i></i><small>9/32</small></span>
+      </button>
+    </div>
+    <div class="panel-footer">
+      <span id="selectedServer">Sovereign SMP selected</span>
+      <button class="panel-primary" id="joinSelected">Join server</button>
+    </div>
+  </section>
+
+  <section id="adminPanel" class="side-panel" hidden>
+    <div class="panel-heading">
+      <div><span class="card-kicker">OWNER ACCESS</span><h2>Admin Console</h2></div>
+      <button class="icon-button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="owner-card">
+      <div class="owner-avatar">A</div>
+      <div><b>World Owner</b><small>Permission level 4 • All systems nominal</small></div>
+      <span>ONLINE</span>
+    </div>
+    <div class="admin-grid">
+      <button class="admin-command" data-command="god"><i>♜</i><b>God Gear</b><small>Equip Sovereign armor</small></button>
+      <button class="admin-command" data-command="fly"><i>⌁</i><b>Flight</b><small>Toggle gravity bypass</small></button>
+      <button class="admin-command" data-command="weather"><i>☂</i><b>Weather</b><small>Cycle clear and rain</small></button>
+      <button class="admin-command" data-command="time"><i>◐</i><b>Time</b><small>Skip to golden hour</small></button>
+    </div>
+    <label class="control-row"><span><b>World time</b><small>Drag to change the sky</small></span><input id="timeSlider" type="range" min="0" max="100" value="68"></label>
+    <label class="control-row"><span><b>Keep inventory</b><small>Preserve hotbar on respawn</small></span><input id="keepInventory" type="checkbox" checked></label>
+    <label class="control-row"><span><b>Command feedback</b><small>Show owner actions in HUD</small></span><input id="commandFeedback" type="checkbox" checked></label>
+    <button class="panel-primary enter-world" data-action="singleplayer">Enter world as owner</button>
+  </section>
+
+  <section id="arenaPanel" class="side-panel arena-panel" hidden>
+    <div class="panel-heading">
+      <div><span class="card-kicker">SAFE SIMULATION</span><h2>Hack Arena</h2></div>
+      <button class="icon-button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="arena-hero">
+      <span>RANKED // NODE 04</span>
+      <strong id="arenaTimer">00:30</strong>
+      <p>Secure the fictional server node before CipherFox completes the counter-trace.</p>
+    </div>
+    <div class="terminal-window">
+      <div class="terminal-bar"><span></span><span></span><span></span><b>arena://simulation</b></div>
+      <div id="arenaLog" class="terminal-log">
+        <p><i>›</i> Simulation ready. Select your first action.</p>
+      </div>
+    </div>
+    <div class="arena-actions">
+      <button data-arena="scan"><b>01</b> Scan node</button>
+      <button data-arena="patch"><b>02</b> Patch port</button>
+      <button data-arena="shield"><b>03</b> Raise shield</button>
+    </div>
+    <div class="trace-meter"><span>SECURITY</span><div><i id="securityBar"></i></div><b id="securityValue">0%</b></div>
+  </section>
+
+  <section id="settingsPanel" class="side-panel" hidden>
+    <div class="panel-heading">
+      <div><span class="card-kicker">CLIENT</span><h2>Settings</h2></div>
+      <button class="icon-button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="settings-group">
+      <span class="group-title">VIDEO</span>
+      <label class="control-row"><span><b>Render distance</b><small id="renderValue">12 chunks</small></span><input id="renderDistance" type="range" min="7" max="18" value="12"></label>
+      <label class="control-row"><span><b>Field of view</b><small id="fovValue">78°</small></span><input id="fovSlider" type="range" min="60" max="100" value="78"></label>
+      <label class="control-row"><span><b>Clouds</b><small>Block clouds and soft shadows</small></span><input id="cloudToggle" type="checkbox" checked></label>
+    </div>
+    <div class="settings-group">
+      <span class="group-title">CONTROLS</span>
+      <label class="control-row"><span><b>Mouse sensitivity</b><small id="sensitivityValue">55%</small></span><input id="sensitivitySlider" type="range" min="10" max="100" value="55"></label>
+      <div class="keymap"><span>Move</span><kbd>W A S D</kbd><span>Jump</span><kbd>SPACE</kbd><span>Break / place</span><kbd>LMB / RMB</kbd></div>
+    </div>
+    <button class="panel-primary" id="fullscreenButton">Toggle fullscreen</button>
+  </section>
+
+  <section id="creditsPanel" class="dialog-panel" hidden>
+    <button class="icon-button" data-close aria-label="Close">×</button>
+    <div class="credits-mark">AC</div>
+    <span class="card-kicker">AN ORIGINAL VOXEL PROTOTYPE</span>
+    <h2>Made for the builders.</h2>
+    <p>AdminCraft is an independent Minecraft-inspired game prototype built with HTML, CSS, JavaScript and a tiny custom canvas renderer. No Mojang code or assets are included.</p>
+    <button class="panel-primary" data-close>Back to title</button>
+  </section>
+
+  <section id="gameHud" class="game-hud" hidden>
+    <div class="hud-top-left">
+      <div class="hud-brand">ADMIN<span>CRAFT</span></div>
+      <div id="coordinates">XYZ 16 / 5 / 16</div>
+    </div>
+    <div class="hud-top-right">
+      <div><span id="weatherLabel">CLEAR</span><b id="gameClock">18:24</b></div>
+      <div class="connection-bars"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div id="eventFeed" class="event-feed"></div>
+    <div class="crosshair" aria-hidden="true"><i></i><i></i></div>
+    <div class="status-bars">
+      <div class="hearts" aria-label="Health">♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥</div>
+      <div class="armor" aria-label="Armor">◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆</div>
+      <div class="xp"><i></i><span>56</span></div>
+    </div>
+    <div id="hotbar" class="hotbar" aria-label="Hotbar">
+      <button class="slot active" data-slot="0"><kbd>1</kbd><i class="block grass"></i><span>64</span></button>
+      <button class="slot" data-slot="1"><kbd>2</kbd><i class="block dirt"></i><span>64</span></button>
+      <button class="slot" data-slot="2"><kbd>3</kbd><i class="block stone"></i><span>64</span></button>
+      <button class="slot" data-slot="3"><kbd>4</kbd><i class="block wood"></i><span>32</span></button>
+      <button class="slot" data-slot="4"><kbd>5</kbd><i class="block glass"></i><span>24</span></button>
+      <button class="slot" data-slot="5"><kbd>6</kbd><i class="block obsidian"></i><span>8</span></button>
+    </div>
+    <div class="controls-hint"><span>WASD</span> MOVE <span>SPACE</span> JUMP <span>LMB</span> BREAK <span>RMB</span> PLACE <span>ESC</span> MENU</div>
+    <div class="mobile-controls">
+      <div class="mobile-move">
+        <button data-key="KeyW">▲</button>
+        <button data-key="KeyA">◀</button>
+        <button data-key="KeyS">▼</button>
+        <button data-key="KeyD">▶</button>
+      </div>
+      <div class="mobile-action">
+        <button data-mobile-action="break">BREAK</button>
+        <button data-mobile-action="place">PLACE</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pausePanel" class="pause-panel" hidden>
+    <span class="card-kicker">GAME PAUSED</span>
+    <h2>Sovereign Valley</h2>
+    <button class="panel-primary" id="resumeGame">Resume game</button>
+    <button data-pause-action="admin">Admin console</button>
+    <button data-pause-action="settings">Settings</button>
+    <button data-pause-action="title">Save &amp; return to title</button>
+  </section>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
