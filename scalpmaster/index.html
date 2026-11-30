@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScalpMaster Pro™ — Auto-Checkout Bot That Actually Works</title>
+  <meta name="description" content="The #1 automated checkout bot for copping limited drops before anyone else. Sneakers, GPUs, consoles, tickets — cop them all." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">🤖</span>
+        <span class="brand-name">ScalpMaster<span class="pro">Pro</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#stats">Live Cops</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+      <button class="btn btn-nav" data-scroll="#cop">Launch Bot</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-glow"></div>
+    <div class="ticker" id="ticker" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="badge">⚡ v9.4 · Undetectable Checkout Engine</div>
+      <h1>Cop every drop.<br /><span class="grad">Before the humans wake up.</span></h1>
+      <p class="hero-sub">
+        ScalpMaster Pro™ is the auto-checkout bot the resellers don't want you to know about.
+        Point it at any limited drop — sneakers, GPUs, consoles, concert tickets — and let
+        <strong>ten thousand parallel bot instances</strong> secure inventory in milliseconds.
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" data-scroll="#cop">🚀 Start Copping — Free</button>
+        <button class="btn btn-ghost btn-lg" id="watchDemo">▶ Watch it work</button>
+      </div>
+      <div class="trust">
+        <span>★★★★★ 4.9/5</span>
+        <span>·</span>
+        <span>Trusted by <b id="userCount">418,209</b> resellers</span>
+        <span>·</span>
+        <span>🔒 100% "Anonymous"</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE STATS -->
+  <section class="stats" id="stats">
+    <div class="stat">
+      <div class="stat-num" id="statCopped">0</div>
+      <div class="stat-label">Items copped today</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="statProfit">$0</div>
+      <div class="stat-label">Reseller profit "generated"</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="statSpeed">0ms</div>
+      <div class="stat-label">Avg. checkout speed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="statBots">0</div>
+      <div class="stat-label">Bots deployed right now</div>
+    </div>
+  </section>
+
+  <!-- THE MACHINE -->
+  <section class="cop" id="cop">
+    <div class="cop-head">
+      <h2>Deploy your bot army</h2>
+      <p>Paste a product link, tune your ruthlessness, and let ScalpMaster do the rest. It <em>actually works.</em></p>
+    </div>
+
+    <div class="console" id="console">
+      <div class="console-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="console-title">scalpmaster://checkout-engine</span>
+        <span class="console-status" id="consoleStatus">● IDLE</span>
+      </div>
+
+      <div class="console-body">
+        <!-- FORM -->
+        <form id="copForm" class="cop-form">
+          <label class="field">
+            <span>Target product URL</span>
+            <input type="text" id="targetUrl" placeholder="https://shop.example.com/limited-drop-ps6" autocomplete="off" />
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Quantity to hoard</span>
+              <input type="number" id="qty" min="1" max="99999" value="500" />
+            </label>
+            <label class="field">
+              <span>Bot instances</span>
+              <select id="bots">
+                <option value="100">100 bots</option>
+                <option value="1000">1,000 bots</option>
+                <option value="10000" selected>10,000 bots</option>
+                <option value="999999">🔥 UNLIMITED</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Ruthlessness <b id="ruthLabel">MAXIMUM</b></span>
+            <input type="range" id="ruth" min="1" max="100" value="100" />
+          </label>
+
+          <label class="checkbox">
+            <input type="checkbox" id="agree" />
+            <span>I understand real humans wanted this item and I do not care.</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="deployBtn">
+            💣 DEPLOY BOTS &amp; COP EVERYTHING
+          </button>
+        </form>
+
+        <!-- TERMINAL -->
+        <div class="terminal" id="terminal" hidden>
+          <div class="term-lines" id="termLines"></div>
+          <div class="progress-wrap">
+            <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+            <div class="progress-pct" id="progressPct">0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <h2 class="section-title">Why scalpers "choose" ScalpMaster</h2>
+    <div class="feature-grid">
+      <div class="feature"><div class="fi">⚡</div><h3>Sub-millisecond checkout</h3><p>Our engine clicks "Buy Now" faster than your conscience can object.</p></div>
+      <div class="feature"><div class="fi">🕵️</div><h3>Ghost mode</h3><p>Rotating proxies, spoofed fingerprints, and total plausible deniability.*</p></div>
+      <div class="feature"><div class="fi">🧠</div><h3>AI drop predictor</h3><p>Knows about the drop before the store does. Definitely not made up.</p></div>
+      <div class="feature"><div class="fi">💳</div><h3>Auto card rotation</h3><p>Cycles payment methods so no single card gets flagged. Very legal.</p></div>
+      <div class="feature"><div class="fi">📦</div><h3>Warehouse mode</h3><p>Hoard 500 units of one SKU and ruin someone's birthday. Efficiently.</p></div>
+      <div class="feature"><div class="fi">🚀</div><h3>Actually works</h3><p>Click deploy and see for yourself. We promise it does something.</p></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <h2 class="section-title">Loved by definitely-real customers</h2>
+    <div class="review-grid">
+      <blockquote><p>"Copped 300 GPUs in 4 seconds. My soul feels weird now."</p><footer>— xX_FlipLord_Xx ★★★★★</footer></blockquote>
+      <blockquote><p>"Bought every ticket to the concert. Nobody came. Just me. Alone."</p><footer>— ResaleRandy ★★★★★</footer></blockquote>
+      <blockquote><p>"This bot works TOO well. I now own 12,000 water bottles."</p><footer>— HydroHoarder ★★★★★</footer></blockquote>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <h2 class="section-title">Pick your greed tier</h2>
+    <div class="price-grid">
+      <div class="plan"><h3>Petty</h3><div class="price">$0<span>/mo</span></div><ul><li>100 bots</li><li>1 drop at a time</li><li>Mild guilt</li></ul><button class="btn btn-ghost" data-scroll="#cop">Choose Petty</button></div>
+      <div class="plan featured"><div class="ribbon">MOST GREEDY</div><h3>Menace</h3><div class="price">$49<span>/mo</span></div><ul><li>10,000 bots</li><li>Unlimited drops</li><li>Ghost mode</li><li>Zero remorse</li></ul><button class="btn btn-primary" data-scroll="#cop">Choose Menace</button></div>
+      <div class="plan"><h3>Supervillain</h3><div class="price">$999<span>/mo</span></div><ul><li>UNLIMITED bots</li><li>AI drop predictor</li><li>Your own theme music</li><li>A tiny lair</li></ul><button class="btn btn-ghost" data-scroll="#cop">Choose Villain</button></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><span class="brand-mark">🤖</span> ScalpMaster Pro™ — <em>it actually works.</em></p>
+    <p class="fine">* Not real. None of this is real. Please be a nicer person. This is a prank. No bots were deployed, no drops were copped, no cards were rotated. It's a website.</p>
+  </footer>
+
+  <!-- GOTCHA OVERLAY -->
+  <div class="gotcha" id="gotcha" hidden>
+    <canvas id="confetti"></canvas>
+    <div class="gotcha-card">
+      <div class="gotcha-emoji">🤡</div>
+      <h2>GOTCHA.</h2>
+      <p class="gotcha-lead">There is no bot army.</p>
+      <p>You just tried to <b id="gotchaQty">hoard 500 items</b> from real people using
+        <b id="gotchaBots">10,000 bots</b> at <b>maximum ruthlessness</b>. The only thing
+        ScalpMaster deployed was <b>this reality check.</b></p>
+      <div class="rap-sheet">
+        <div class="rap-title">📋 YOUR SCALPER RAP SHEET</div>
+        <ul id="rapSheet"></ul>
+      </div>
+      <p class="gotcha-foot">Scalping ruins launches for real fans. Be the person who doesn't. 💛</p>
+      <div class="gotcha-cta">
+        <button class="btn btn-primary btn-lg" id="repent">😇 Okay, I'll be good</button>
+        <button class="btn btn-ghost" id="tryAgain">😈 Try again anyway</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
