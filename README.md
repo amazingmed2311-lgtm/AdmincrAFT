@@ -10,6 +10,14 @@ This project is a self-contained Java desktop prototype for a Minecraft-inspired
 
 ## Quick Start
 
+Launch the browser client:
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open `http://localhost:8080/admincraft-client/`.
+
 Run the local demo:
 
 ```bat
